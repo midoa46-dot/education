@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفصل اللي ما اتغيرش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12100e;--ink:#f3ede2;--sand:#c4ad86;--mute:#8f8578;--hot:#f08a24;--gold:#f4c13d;--line:#3a342d;--card:#1d1a16}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--ink);font-family:Cairo,"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+body.idle{cursor:none}
+#viewport{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--bg);overflow:hidden;direction:rtl}
+#light{position:absolute;inset:0;background:radial-gradient(1200px 800px at var(--lx,70%) var(--ly,20%),var(--glow,rgba(240,138,36,.16)),transparent 70%),radial-gradient(900px 700px at 15% 100%,rgba(196,173,134,.08),transparent 70%);transition:background .8s}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:inset 0 0 260px #000}
+.layer{position:absolute;inset:0}
+.cam{position:absolute;inset:0;padding:72px 112px 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;text-align:center;animation:cam 24s linear both}
+@keyframes cam{to{transform:scale(1.035)}}
+.layer.in.fade{animation:fade .7s both}
+.layer.in.wipe{animation:wipe .9s cubic-bezier(.7,0,.2,1) both;background:var(--bg)}
+.layer.in.push{animation:push .9s cubic-bezier(.2,.7,.2,1) both}
+.layer.in.dip{animation:fade .9s .45s both}
+.layer.out{animation:gone .5s both}
+@keyframes fade{from{opacity:0}}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes push{from{opacity:0;transform:translateX(-140px)}}
+@keyframes gone{to{opacity:0}}
+.r{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+.chapter{position:absolute;top:54px;right:112px;font-size:25px;color:var(--mute);display:flex;gap:16px;align-items:center}
+.chapter::before{content:"";width:54px;height:4px;background:var(--hot)}
+.source{position:absolute;bottom:46px;right:112px;left:112px;font-size:22px;line-height:1.7;color:var(--sand);border-top:1px solid var(--line);padding-top:12px;text-align:right}
+.kicker{font-size:36px;color:var(--sand);font-weight:600}
+.big{display:flex;flex-direction:column;gap:6px;max-width:1650px}
+.big span{display:block;font-size:var(--fs,92px);font-weight:900;line-height:1.5;animation:mask 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes mask{from{clip-path:inset(0 0 0 100%);transform:translateY(20px)}to{clip-path:inset(-10% -2% -10% -2%);transform:none}}
+em{font-style:normal;color:var(--gold)}
+h2{font-size:58px;font-weight:800;line-height:1.5}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.draw .ico>*{stroke-dasharray:600;animation:draw 1.8s ease both;animation-delay:var(--d,0s)}
+@keyframes draw{from{stroke-dashoffset:600}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:1696px;height:620px;background:var(--hot)}
+.half{background:#171410;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-size:42px;font-weight:800}
+.half .art{width:440px;height:440px;color:var(--sand)}
+.half.now .art{color:var(--ink)}
+.half.now{background:#201b15}
+.half .scene-art{width:760px;height:460px}
+.quad{display:grid;grid-template-columns:repeat(4,370px);gap:34px}
+.tile{background:var(--card);border-top:4px solid var(--line);padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:20px;font-size:32px;font-weight:600}
+.tile .art{width:170px;height:170px;color:var(--sand)}
+.tile.hl{border-color:var(--hot);background:#2a2015}
+.tile.hl .art{color:var(--gold)}
+.tile small{font-size:24px;color:var(--mute);font-weight:400}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;max-width:1660px}
+.grid .tile{width:var(--w,300px)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:1550px}
+.chip{border:2px solid var(--line);padding:14px 34px;font-size:36px;border-radius:60px;background:#171410}
+.room{width:1500px;height:640px}
+.dim{opacity:.2}
+.behind{position:absolute;inset:150px 210px 120px}
+.behind svg{width:100%;height:100%}
+.front{position:relative;text-shadow:0 4px 30px #000,0 0 10px #000}
+.bars{display:flex;gap:90px;align-items:flex-end;height:480px}
+.col{width:300px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;height:100%;font-size:32px}
+.col b{font-size:76px;font-weight:900;direction:ltr}
+.col i{width:100%;height:var(--h);background:linear-gradient(#d9c39b,#6d5d44);animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d);transform-origin:bottom}
+.col.hl i{background:linear-gradient(var(--gold),var(--hot))}
+@keyframes grow{from{transform:scaleY(0)}}
+.crowd{display:grid;grid-template-columns:repeat(11,76px);gap:14px 22px;direction:rtl}
+.kid{height:84px;color:var(--sand);animation:fade .4s both;animation-delay:var(--d)}
+.kid.t{color:var(--hot)}
+.wages{width:1600px;display:flex;flex-direction:column;gap:20px}
+.wage{display:grid;grid-template-columns:390px 1fr 250px 230px;align-items:center;gap:28px;text-align:right}
+.wage .name{font-size:36px;font-weight:800;line-height:1.35}.wage small{display:block;font-size:21px;color:var(--mute);font-weight:400}
+.track{height:42px;background:#221e19}
+.track i{display:block;height:100%;width:var(--w);margin-right:0;background:linear-gradient(to left,#8a7150,var(--gold));transform-origin:right;animation:growx 1.5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes growx{from{transform:scaleX(0)}}
+.wage b{font-size:48px;font-weight:900}.wage .hr{font-size:26px;color:var(--sand)}
+.fork{width:1600px;height:560px}
+.fork text{font-family:inherit;font-size:34px;fill:var(--ink);font-weight:600}
+.fork path{fill:none;stroke-width:6;stroke-dasharray:2200;animation:long 2.4s ease both;animation-delay:var(--d,0s)}
+@keyframes long{from{stroke-dashoffset:2200}}
+.tl{width:1600px;display:flex;flex-direction:column;gap:54px;text-align:right}
+.tl h3{font-size:36px;margin-bottom:18px;color:var(--sand)}
+.steps{display:flex;gap:10px}
+.step{flex:var(--f,1);padding:26px 14px;text-align:center;font-size:29px;font-weight:600;background:#2a251e;line-height:1.5}
+.step.hot{background:var(--hot);color:#17110a}
+.step.gap{background:repeating-linear-gradient(135deg,#2a251e 0 14px,#1b1814 14px 28px)}
+.ladder{display:flex;align-items:flex-end;gap:18px;height:520px}
+.rung{width:292px;height:var(--h);background:linear-gradient(#3a3125,#1d1a16);border-top:6px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:24px;gap:10px;font-size:34px;font-weight:800;line-height:1.45}
+.rung .art{width:86px;height:86px;color:var(--sand)}
+.chain{display:flex;align-items:center;gap:0}
+.node{display:flex;flex-direction:column;align-items:center;gap:16px;width:218px;font-size:30px;font-weight:600}
+.node .art{width:150px;height:150px;border:3px solid var(--sand);border-radius:50%;padding:28px;color:var(--ink)}
+.link{width:60px;height:4px;background:var(--hot);margin-bottom:54px;transform-origin:right;animation:growx .6s both;animation-delay:var(--d)}
+.outage{display:grid;grid-template-columns:1fr 1fr;gap:70px;width:1600px}
+.world{background:var(--card);padding:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:30px;font-size:30px}
+.world h3{grid-column:1/-1;font-size:38px}
+.world .art{width:120px;height:120px;margin:0 auto 8px}
+.world.digital{animation:blackout 2.2s 2.4s steps(7) both}
+@keyframes blackout{20%{opacity:.35}35%{opacity:.9}55%{opacity:.15}70%{opacity:.6}100%{opacity:.16;filter:grayscale(1)}}
+.world.life{color:var(--gold)}
+.world.calm{animation:none}
+.dots{display:grid;grid-template-columns:repeat(20,38px);gap:18px}
+.dots i{width:38px;height:38px;border-radius:50%;background:var(--sand);animation:fade .3s both;animation-delay:var(--d)}
+.missing{border:3px dashed var(--hot);color:var(--hot);padding:18px 60px;font-size:36px;font-weight:800}
+.list{display:flex;flex-direction:column;gap:18px;width:1300px;text-align:right}
+.list p{font-size:44px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:14px;display:flex;gap:26px;line-height:1.5}
+.list p::before{content:"؟";color:var(--hot);font-weight:900}
+.door{width:420px;height:520px}
+#ctl{position:fixed;inset:auto 0 0 0;background:rgba(10,9,8,.94);padding:10px 16px 12px;transition:opacity .25s;z-index:5;font-size:14px}
+#ctl:not(.show){opacity:0;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+button,select{font:inherit;background:#262119;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold)}
+#bar{height:7px;background:#302a22;margin-bottom:10px;cursor:pointer;direction:rtl}
+#bar i{display:block;height:100%;width:0;background:var(--hot)}
+#cue{text-align:center;color:var(--sand);margin-top:8px}
+#editor{position:fixed;top:0;bottom:0;left:0;width:min(520px,100%);background:#17140f;z-index:10;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;overflow:auto}
+#editor[hidden]{display:none}
+#editor header{display:flex;justify-content:space-between}
+#edList{list-style:none}#edList li{display:flex;gap:6px;margin-bottom:4px}#edList li button:first-child{flex:1;text-align:right}
+#edList li.on button:first-child{border-color:var(--hot)}
+#edText{flex:1;min-height:300px;background:#0d0b09;color:var(--ink);border:1px solid var(--line);padding:10px;font:13px/1.6 monospace}
+@media (prefers-reduced-motion:reduce){.layer,.layer *{animation-duration:.01s!important;animation-delay:0s!important}.cam{animation:none}.world.digital{opacity:.2}}
+</style>
+</head>
+<body>
+<main id="viewport"><div id="stage">
+  <div id="light"></div>
+  <div id="layers"></div>
+  <div id="grain"></div>
+</div></main>
+
+<nav id="ctl" aria-label="التحكم">
+  <div id="bar"><i></i></div>
+  <div class="row">
+    <button data-a="scenePrev" title="المشهد السابق">⏮</button>
+    <button data-a="prev" title="اللقطة السابقة">›</button>
+    <button data-a="play" id="playBtn" title="تشغيل / إيقاف">▶</button>
+    <button data-a="next" title="اللقطة التالية">‹</button>
+    <button data-a="sceneNext" title="المشهد التالي">⏭</button>
+    <button data-a="restart">من الأول</button>
+    <button data-a="mode" id="modeBtn">يدوي</button>
+    <select id="speed" aria-label="السرعة">
+      <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
+    </select>
+    <select id="jump" aria-label="المشهد"></select>
+    <button data-a="edit">تعديل</button>
+    <button data-a="full">ملء الشاشة</button>
+  </div>
+  <p id="cue"></p>
+</nav>
+
+<aside id="editor" hidden>
+  <header><b>تعديل المشاهد</b><button id="edClose">إغلاق</button></header>
+  <ul id="edList"></ul>
+  <p>بيانات المشهد: <code>d</code> مدة اللقطة بالثواني، <code>duration</code> مدة المشهد كله (اختياري)، <code>transition</code>: fade / wipe / push / dip. الكلمة بين نجمتين تتلوّن.</p>
+  <textarea id="edText" spellcheck="false" dir="ltr"></textarea>
+  <div class="row"><button id="edApply">تطبيق وحفظ</button><button id="edExport">تصدير JSON</button><button id="edReset">رجوع للأصل</button></div>
+  <p id="edMsg" role="status"></p>
+</aside>
+
+<script>
+'use strict';
+/* =========================================================
+   1) بيانات العرض: عدّل النصوص والتوقيت والترتيب من هنا
+   d = مدة اللقطة بالثواني · vo = أول الجملة اللي هتقولها · *كلمة* = لون مميز
+   ========================================================= */
+const BLS = 'المصدر: مكتب إحصاءات العمل الأمريكي BLS – مايو 2025 · الولايات المتحدة · دولار أمريكي · أجر وسيط قبل الضرائب · ليست رواتب مضمونة';
+const UNI = 'المصدر: يونيسف، تحليل وضع الأطفال والمراهقين في مصر 2024 – بيانات وزارة التربية والتعليم للعام الدراسي 2023/2024 (وليست أرقام العام الحالي)';
+
+const DEFAULT_SCENES = [
+{id:'compare', title:'المقارنة اللي بتفتح السؤال', transition:'fade', glow:'rgba(240,138,36,.15)', beats:[
+ {v:'compare', d:6, vo:'ده شكل التلفزيون من 30 أو 40 سنة…', a:'tvOld', b:'tvNew', label:'التلفزيون'},
+ {v:'compare', d:5, vo:'ده شكل العربية زمان…', a:'carOld', b:'carNew', label:'العربية'},
+ {v:'compare', d:5, vo:'ده شكل الموبايل زمان…', a:'phoneOld', b:'phoneNew', label:'الموبايل'},
+ {v:'rooms', d:7, vo:'وده شكل الفصل زمان… وده دلوقتي'},
+ {v:'quad', d:7, vo:'التلفزيون اتغير، والعربية اتغيرت…', title:'استنى هنا بقى… *ملاحظ حاجة؟*', items:[['tvNew','التلفزيون','اتغير'],['carNew','العربية','اتغيرت'],['phoneNew','الموبايل','اتغير'],['board','الفصل','تقريباً زي ما هو',1]]},
+ {v:'room', d:7, vo:'السبورة، والديسكات، والمدرس…', lines:['تقريباً *نفس الصورة*'], note:'فيه مدارس اتطورت… بس الكلام عن الصورة اللي بيشوفها أغلب الناس'},
+ {v:'say', d:7, vo:'هو ليه التعليم بالذات…', lines:['ليه التعليم ما بيوصلش لكل الناس','بنفس *سرعة التطور* اللي حواليه؟'], size:78}
+]},
+{id:'cost', title:'التعليم بيكلفنا إيه؟', transition:'wipe', glow:'rgba(196,173,134,.18)', beats:[
+ {v:'grid', d:9, vo:'ده عنده زي مدرسي، وشنطة، وكتب…', title:'الطفل مش مجرد *مصاريف مدرسة*', items:[['shirt','الزي'],['bag','الشنطة'],['books','الكتب والكراسات'],['pencil','الأدوات'],['bus','المواصلات'],['food','الأكل والشرب'],['tutor','الدروس الخصوصية'],['clock','وقت الأب والأم']], w:300},
+ {v:'timeline', d:9, vo:'يعني إحنا مش بندفع فلوس بس…', title:'فلوس + وقت + مجهود… *بتتكرر كل سنة*', tracks:[{name:'مع كل مرحلة المتطلبات بتزيد',steps:[['ابتدائي',1],['إعدادي',1],['ثانوي',1],['جامعة',1.4,'hot']]}]},
+ {v:'chips', d:13, vo:'وفي بيانات الجهاز المركزي…', title:'ميزانية الأسرة: التعليم *مش بند واحد*', items:['الرسوم والمصروفات الدراسية','الدروس الخصوصية','الملابس والأدوات','الكتب','المواصلات'], note:'بيانات تاريخية، مش أسعار النهارده', source:'المصدر: الجهاز المركزي للتعبئة العامة والإحصاء – إنفاق الأسر على التعليم 2019/2020 (البنود فقط، بدون نسب)'},
+ {v:'say', d:11, vo:'في موازنة مصر للسنة المالية 2025/2026…', kicker:'مخصصات التعليم قبل الجامعي والجامعي والبحث العلمي', lines:['*مئات المليارات*','من الجنيهات'], size:130, source:'المصدر: موازنة المواطن – وزارة المالية المصرية، السنة المالية 2025/2026'},
+ {v:'bars', d:12, vo:'ومع ذلك، تقرير اليونيسف…', title:'متوسط عدد الطلاب في الفصل', cols:[['ابتدائي',50.1,1],['إعدادي',48],['ثانوي',41.5]], source:UNI},
+ {v:'crowd', d:8, vo:'تخيل بقى مدرس…', n:53, title:'مدرس واحد… و*53.2* طالب', note:'متوسط فصل الابتدائي في المدارس الحكومية', source:UNI},
+ {v:'list', d:13, vo:'إزاي هيتابع مستوى كل طفل؟', title:'دي أسئلة عن *تصميم المنظومة*، مش إدانة لمعلم', items:['إزاي هيتابع مستوى كل طفل؟','إزاي هيكتشف اللي مش فاهم؟','إزاي هيراعي الفروق الفردية؟','وإزاي التعليم يبقى فهم وتطبيق ومهارة؟']}
+]},
+{id:'prepare', title:'إحنا بنجهز أولادنا لإيه؟', transition:'dip', glow:'rgba(244,193,61,.14)', beats:[
+ {v:'say', d:6, vo:'إحنا ليه أصلاً بنعلّم أولادنا؟', lines:['إحنا ليه أصلاً','*بنعلّم أولادنا؟*'], size:112},
+ {v:'grid', d:9, vo:'كلهم هيطلعوا مهندسين؟', title:'عشان مستقبل أفضل… *يعني إيه؟*', items:[['helmet','كلهم مهندسين؟'],['stetho','كلهم دكاترة؟'],['building','كلهم في شركات؟'],['coins','كلهم مرتبات كبيرة؟']], w:350},
+ {v:'fork', d:13, vo:'طيب ليه بنحط كل الأطفال في نفس المسار؟', title:'مسار *واحد*… لقدرات *مختلفة*', one:'نفس المواد · نفس الامتحان · نفس التقييم', many:['تحليل وحساب','شغل الإيد','بيع وإدارة','زراعة وطهي','تصميم وناس']},
+ {v:'grid', d:11, vo:'فيه واحد شاطر في الحساب…', title:'الحياة الحقيقية *مش كده*', items:[['calc','يحلل ويحسب'],['wrench','يصلح ويبني'],['hands','يبيع ويفاوض ويدير'],['wheat','يزرع ويطبخ ويصمم']], w:380},
+ {v:'say', d:8, vo:'أنا مش بقول نلغي التعليم الأكاديمي…', lines:['مش بنلغي التعليم الأكاديمي','بس *ما يبقاش الطريق الوحيد*'], size:84}
+]},
+{id:'skills', title:'الشهادة ولا المهارة؟', transition:'push', glow:'rgba(240,138,36,.18)', beats:[
+ {v:'timeline', d:11, vo:'إحنا ساعات بنقضي 16 أو 17 أو 20 سنة…', title:'*16 – 20 سنة*… وبعدين تتعلم من الأول', tracks:[{name:'الرحلة',steps:[['سنين التعليم',3],['تدوّر على شغل',1],['أدوات السوق والبرامج والعملاء',1.6,'hot'],['سفر وبداية من الصفر',1.3]]}]},
+ {v:'grid', d:7, vo:'هل كل الوظائف اللي دخلها كويس…', title:'كل دخل كويس محتاج *شهادة جامعية؟* مش بالضرورة', items:[['helmet','مهندس'],['stetho','طبيب'],['torch','لحّام'],['hammer','نجار'],['truck','سائق نقل ثقيل'],['broom','عامل نظافة'],['chef','شيف']], w:210},
+ {v:'wages', d:22, vo:'خليني أديك أرقام من سوق العمل الأمريكي…', title:'الأجر السنوي الوسيط في *أمريكا* · بالدولار', source:BLS, rows:[
+   ['عامل نظافة مبانٍ','عادةً بدون مؤهل رسمي',36840,17.71],
+   ['لحّام','ثانوية وتدريب تقني',53750,25.84],
+   ['نجار','ثانوية وتدريب مهني',60580,29.12],
+   ['سائق شاحنة نقل ثقيل','تأهيل ورخصة تجارية',58640,28.19],
+   ['طاهٍ رئيسي (Chef)','مسارات خبرة وتدريب',62470,null]]},
+ {v:'say', d:10, vo:'أنا مش بقول إن عامل النظافة بيقبض أكتر…', kicker:'مش معناها إن عامل النظافة بيقبض أكتر من الدكتور', lines:['فيه مهن بتحقق *دخل محترم*','من غير شهادة جامعية طويلة'], size:82},
+ {v:'say', d:9, vo:'الموضوع مش مين أحسن من مين…', kicker:'وفيه تخصصات محتاجة دراسة طويلة وترخيص ومسؤولية كبيرة', lines:['مش *مين أحسن من مين*','اعرف قيمة كل مسار وتكلفته وفرصه'], size:76}
+]},
+{id:'calc', title:'الحساب اللي محدش بيعمله', transition:'wipe', glow:'rgba(196,173,134,.16)', beats:[
+ {v:'timeline', d:13, vo:'لو عندك شاب قدامه اختيارين…', title:'شاب قدامه *اختيارين*', tracks:[
+   {name:'المسار الأكاديمي',steps:[['دراسة طويلة',2.4,'gap'],['مصاريف وكتب وانتقالات وتدريب',1.6,'gap'],['شغل متأخر',1]]},
+   {name:'المسار المهني',steps:[['يتعلم حرفة مطلوبة',1],['يشتغل بدري ويكسب',2,'hot'],['يطوّر نفسه مع الوقت',2]]}], note:'رسم توضيحي، مش بمقياس ومش أرقام'},
+ {v:'say', d:9, vo:'مين فيهم هيكون أحسن بعد خمس سنين؟', lines:['مين أحسن بعد *5 سنين؟*','الإجابة *مش ثابتة*'], size:96},
+ {v:'list', d:15, vo:'إنت حسبت تكلفة كل مسار؟', title:'قبل ما تختار… *حسبت؟*', items:['التكلفة وعدد السنين؟','الدخل اللي ضاع وهو لسه بيدرس؟','فرص الشغل والسفر؟','المهارة دي تتحول لمشروع؟']},
+ {v:'say', d:9, vo:'ساعات بنقيس نجاح ابننا بالمجموع…', kicker:'بنقيس النجاح بالمجموع والشهادة', lines:['طب هو يقدر','*يعتمد على نفسه؟*'], size:110}
+]},
+{id:'joker', title:'مجالات الجوكر', transition:'push', glow:'rgba(244,193,61,.18)', beats:[
+ {v:'grid', d:13, vo:'عايز أتكلم عن مجالات الجوكر…', title:'*مجالات الجوكر*: احتياج الإنسان الأساسي', items:[['food','الأكل والشرب'],['wheat','الزراعة'],['truck','النقل'],['wrench','الصيانة'],['broom','النظافة'],['brick','البناء'],['hands','الخدمات']], w:210, note:'شكلها ممكن يتغير… بس الاحتياج مش بيختفي بسهولة'},
+ {v:'chain', d:11, vo:'يعني مثلاً… الزراعة.', title:'الزراعة مش أرض بس: *سلسلة كاملة*', items:[['wheat','الأرض'],['tractor','المعدات'],['box','التخزين'],['bag','التعبئة'],['truck','التوزيع'],['ship','تصدير واستيراد']]},
+ {v:'ladder', d:11, vo:'وممكن تبدأ عامل، وبعدها تبقى فني…', title:'من *عامل* إلى *صاحب مشروع*', items:[['person','عامل'],['wrench','فني'],['clip','مشرف'],['people','مدير فريق'],['shop','مشروعك']]},
+ {v:'ladder', d:10, vo:'ونفس الكلام في المطاعم والطهي…', title:'ونفس الكلام في *المطبخ*', items:[['food','تتعلم المهنة'],['chef','شيف'],['clip','تدير مطبخ'],['shop','تفتح مطعم'],['building','علامة تجارية']], note:'والنجارة والحدادة والصيانة والنقل كمان'},
+ {v:'list', d:15, vo:'لازم نبص على المجال بعد خمس سنين…', title:'بص على المجال *بعد 5 سنين*', items:['يقدر يتطور ويدير؟','يقدر يوظف ناس؟','يشتغل في أكتر من بلد؟','يبني مشروع مستقل؟']},
+ {v:'say', d:6, vo:'وهنا الفرق…', lines:['تتعلم عشان *تشتغل*','أو تتعلم عشان *تبني مصدر دخل*'], size:84}
+]},
+{id:'tech', title:'والتكنولوجيا؟', transition:'dip', glow:'rgba(120,150,150,.12)', beats:[
+ {v:'grid', d:13, vo:'طب ما إحنا في عصر الذكاء الاصطناعي…', title:'مش راجعين لورا… *افهم طبيعة مجالك*', items:[['code','البرمجيات'],['chip','الذكاء الاصطناعي'],['wifi','البنية الرقمية']], w:400, note:'أنا شغال في التكنولوجيا وبحبها وشايف ليها مستقبل كبير'},
+ {v:'outage', d:15, vo:'لو الإنترنت قطع أو الكهرباء انقطعت…', title:'لو *الكهربا أو النت* قطعوا…'},
+ {v:'say', d:9, vo:'وده مش معناه إن المبرمج ملوش لازمة…', kicker:'مش معناه إن المبرمج ملوش لازمة', lines:['كل واحد ليه *قيمة مختلفة*','وفيه شغل الحياة بتقف من غيره'], size:80},
+ {v:'hospital', d:10, vo:'تخيل مستشفى فيها 100 دكتور…', title:'*100 دكتور*… ومفيش عامل نظافة', note:'مثال تخيّلي'},
+ {v:'say', d:11, vo:'القيمة المجتمعية مش بتتقاس بالشهادة…', kicker:'أهمية بعض الوظايف ما بتبانش إلا لما تتوقف', lines:['القيمة مش بالشهادة','ولا بالمسمى… *ولا بالمرتب وحده*'], size:82}
+]},
+{id:'degree', title:'هل الشهادة ملهاش قيمة؟', transition:'fade', glow:'rgba(240,138,36,.12)', beats:[
+ {v:'grid', d:7, vo:'أنا مش ضد التعليم الجامعي…', title:'أنا *مش ضد* التعليم الجامعي', items:[['stetho','طبيب'],['helmet','مهندس'],['board','معلم'],['wrench','فني'],['wheat','مزارع']], w:300},
+ {v:'bars', d:13, vo:'فيه بيانات لمنظمة OECD…', title:'التعليم الجامعي: دخل أعلى *54%* في المتوسط', cols:[['تعليم ثانوي',100],['تعليم جامعي',154,1]], note:'مؤشر: الثانوي = 100 · متوسط دول المنظمة', source:'المصدر: OECD, Education at a Glance 2025 – متوسط دول منظمة التعاون الاقتصادي والتنمية (مصر ليست من أعضائها)'},
+ {v:'chips', d:11, vo:'خد بالك من كلمة «في المتوسط»…', title:'خد بالك من *«في المتوسط»*', items:['مش كل خريج بيكسب أكتر من كل حرفي','ولا كل التخصصات فرصها متساوية','ولا الشهادة لوحدها كفاية']},
+ {v:'say', d:11, vo:'المشكلة مش في إننا نعلّم أولادنا…', kicker:'المشكلة مش إننا نعلّم أولادنا', lines:['المشكلة إننا نختصر *التعليم* في شهادة','و*النجاح* في وظيفة','و*الإنسان* في مسمى وظيفي'], size:70}
+]},
+{id:'final', title:'السؤال الحقيقي', transition:'dip', glow:'rgba(244,193,61,.2)', beats:[
+ {v:'room', d:10, vo:'طيب نرجع لأول سؤال…', lines:['ليه الفصل لسه قريب','من شكله من *30 و40 سنة؟*'], note:'غيرنا الأجهزة والكتب والمناهج… ولسه محتاجين نراجع طريقة التفكير'},
+ {v:'list', d:17, vo:'ليه الطالب لازم يتعلم كل حاجة بنفس الطريقة؟', title:'*ليه؟*', items:['ليه نفس الطريقة لكل طالب؟','ليه مفيش مساحة أكبر للتجربة العملية؟','ليه التعليم المهني بيتقدم كاختيار أقل؟','ليه ما نعلمش الإدارة والمال والتواصل وحل المشكلات؟','ليه المدرسة بعيدة عن المصنع والورشة والمزرعة والشركة؟']},
+ {v:'community', d:16, vo:'أنا مش عايز كل الأطفال يطلعوا دكاترة…', title:'المجتمع بيتبني *بتكامل* كل المهن', items:[['stetho','دكتور شاطر'],['helmet','مهندس شاطر'],['hammer','نجار محترف'],['wheat','مزارع فاهم'],['shop','صاحب مشروع']]},
+ {v:'say', d:11, vo:'أنا عايز أسأل سؤال أهم…', kicker:'مش بندوّر على متهم', lines:['مين المستفيد من تعليم','*ما بيكتشفش قدرات الإنسان؟*'], size:86},
+ {v:'say', d:13, vo:'وهل إحنا فعلاً بنعلّم أولادنا…', lines:['بنعلّمهم عشان *مستقبل أفضل*','ولا عشان يكرروا *نفس طريقنا؟*'], size:82},
+ {v:'grid', d:8, vo:'يمكن أهم حاجة نعلمها لأولادنا…', title:'أهم من *أعلى شهادة*، إنهم:', items:[['chip','يفكروا'],['signpost','يختاروا'],['books','يتعلموا'],['hammer','يشتغلوا'],['brick','يبنوا قيمة']], w:300},
+ {v:'closing', d:9, vo:'لأن الشهادة ممكن تفتح لك باب…', lines:['الشهادة ممكن تفتح لك باب...','لكن *المهارة* هي اللي تخليك','تعرف تعمل إيه بعد ما تدخل.']},
+ {v:'say', d:8, vo:'وأحب أسمع رأيك…', kicker:'وأحب أسمع رأيك', lines:['نطوّر *التعليم* نفسه؟','ولا نغيّر *نظرتنا للنجاح والشغل؟*'], size:84}
+]}
+];
+
+/* =========================================================
+   2) الرسومات (SVG محلية 100×100)
+   ========================================================= */
+const P = d => `<path d="${d}"/>`, C = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`, R = (x,y,w,h,r=3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const ICONS = {
+ tvOld:R(12,30,76,56,9)+R(20,38,46,40,12)+C(77,48,5)+C(77,64,5)+P('M50 30L32 8M50 30L70 10M24 86l-4 8M76 86l4 8'),
+ tvNew:R(4,22,92,52,2)+P('M40 74l-6 12h32l-6-12M12 60l20-18 14 12 18-22 24 28'),
+ carOld:P('M6 68V54l10-4 8-22h38l8 22 22 5v13H84M64 68H36M16 68H6M24 50h46M45 28v22')+C(26,70,10)+C(74,70,10),
+ carNew:P('M4 68c0-12 4-14 18-17 10-13 20-18 34-17 14 1 22 9 28 18 9 2 12 6 12 16H85M65 68H35M15 68H4M32 50h44M54 35l4 15')+C(25,69,10)+C(75,69,10),
+ phoneOld:R(32,22,36,72,9)+R(38,32,24,20)+P('M62 22V6M40 62h4M48 62h4M56 62h4M40 72h4M48 72h4M56 72h4M40 82h4M48 82h4M56 82h4'),
+ phoneNew:R(27,6,46,88,9)+P('M42 13h16M44 87h12M27 62l16-16 12 10 18-20'),
+ board:R(8,16,84,52)+P('M20 34h34M20 48h24M30 68l-8 20M70 68l8 20M66 52l12-14'),
+ shirt:P('M34 14L10 28l8 18 12-5v45h40V41l12 5 8-18-24-14c-4 12-28 12-32 0z'),
+ bag:R(20,30,60,60,16)+P('M36 30v-8c0-14 28-14 28 0v8M30 62h40v18H30zM44 62v8h12v-8'),
+ books:R(14,64,72,18)+R(20,44,66,20)+R(16,24,64,20)+P('M28 24v20M34 44v20M26 64v18'),
+ pencil:P('M18 82l6-22L68 16l16 16-44 44zM60 24l16 16M24 60l16 16'),
+ bus:R(10,22,80,54,9)+P('M10 50h80M30 22v28M50 22v28M70 22v28')+C(28,78,7)+C(72,78,7),
+ food:P('M14 52h72c0 22-16 36-36 36S14 74 14 52zM34 40c-8-10 8-14 0-26M52 40c-8-10 8-14 0-26M70 40c-8-10 8-14 0-26'),
+ tutor:C(30,32,11)+P('M12 82c0-34 36-34 36 0M54 20h34v34H66L54 66zM64 32h14M64 42h10'),
+ clock:C(50,50,38)+P('M50 26v24l17 12'),
+ helmet:P('M16 66c0-46 68-46 68 0M8 66h84v10H8zM42 30v22M58 30v22M42 30c4-4 12-4 16 0'),
+ stetho:P('M24 12v28c0 28 40 28 40 0V12M44 61v8c0 28 36 26 36 2v-9')+C(80,52,9)+P('M18 12h12M58 12h12'),
+ building:R(22,12,56,78)+P('M34 28h8M58 28h8M34 44h8M58 44h8M34 60h8M58 60h8M44 90V76h12v14'),
+ coins:C(38,40,24)+C(62,62,24)+P('M38 30v20M62 52v20'),
+ calc:R(24,10,52,80,7)+R(33,20,34,16)+P('M35 50h4M48 50h4M61 50h4M35 63h4M48 63h4M61 63h4M35 76h4M48 76h4M61 76h4'),
+ wrench:P('M62 14c-14 2-20 14-16 26L14 72c-6 8 6 20 14 14l32-32c14 4 28-8 24-24L72 42 58 28z'),
+ hands:P('M4 34l20-8 22 6-18 18c6 8 14 2 22-6l26 24-8 8-8-6M96 34l-20-8-16 6M24 60l18 18 8-6 8 8 10-8M4 34v32M96 34v32'),
+ wheat:P('M50 94V30M50 30c-10-6-10-16 0-24 10 8 10 18 0 24M50 48c-16 0-22-8-22-20 14 0 22 8 22 20zm0 0c16 0 22-8 22-20-14 0-22 8-22 20M50 70c-16 0-22-8-22-20 14 0 22 8 22 20zm0 0c16 0 22-8 22-20-14 0-22 8-22 20'),
+ torch:P('M10 84l28-28 14 14-28 22zM46 50l18-18 8 8-18 18M72 24V10M80 32h14M80 22l10-10M66 62l6 8M84 56l8 4'),
+ hammer:P('M18 24l20-14c14-4 30 4 40 18l-10 4-6-6-8 8zM46 34l12 12-34 42c-8 6-18-4-12-12z'),
+ truck:R(32,22,62,46)+P('M32 36H18L6 52v16h8M32 68h10')+C(24,72,9)+C(56,72,9)+C(78,72,9),
+ broom:P('M74 8L48 52M36 46l28 16-4 12-38-18zM22 56L8 86l36 8 16-20M24 72l-6 14M38 76l-4 14'),
+ chef:P('M28 56C6 54 8 24 32 28c4-22 32-22 36 0 24-4 26 26 4 28v32H28zM28 74h44'),
+ brick:P('M10 30h80v54H10zM10 48h80M10 66h80M36 30v18M64 30v18M24 48v18M50 48v18M76 48v18M36 66v18M64 66v18'),
+ tractor:C(30,70,18)+C(78,76,12)+P('M30 52V18h28l6 32h24v20M48 70h18M70 50V30'),
+ box:P('M50 10l38 18v44L50 90 12 72V28zM12 28l38 18 38-18M50 46v44M31 19l38 18'),
+ ship:P('M8 60h84L78 84H22zM24 60V40h52v20M36 40V24h14v16M50 40V30h14v10M4 94c10-8 20 8 30 0s20 8 30 0 20 8 32 0'),
+ person:C(50,28,16)+P('M20 90c0-52 60-52 60 0'),
+ clip:R(20,18,60,74)+R(36,10,28,16)+P('M32 46l8 8 14-16M32 70h36'),
+ people:C(50,28,13)+P('M28 80c0-40 44-40 44 0')+C(18,40,9)+C(82,40,9)+P('M4 80c0-24 14-30 24-24M96 80c0-24-14-30-24-24'),
+ shop:P('M14 42v48h72V42M8 42l10-28h64l10 28c-4 12-20 12-21 0-1 12-20 12-21 0-1 12-20 12-21 0-1 12-17 12-21 0zM40 90V64h20v26'),
+ code:R(8,16,84,60,6)+P('M36 34L24 46l12 12M64 34l12 12-12 12M56 30L44 62M34 90h32M50 76v14'),
+ chip:R(28,28,44,44,6)+R(40,40,20,20)+P('M38 28V12M50 28V12M62 28V12M38 88V72M50 88V72M62 88V72M28 38H12M28 50H12M28 62H12M88 38H72M88 50H72M88 62H72'),
+ wifi:P('M8 36c24-24 60-24 84 0M22 52c16-16 40-16 56 0M36 68c8-8 20-8 28 0')+C(50,82,4),
+ water:P('M50 8C32 36 24 48 24 64c0 34 52 34 52 0 0-16-8-28-26-56zM36 66c0 8 6 14 12 14'),
+ bolt:P('M56 6L22 56h24l-4 38 36-54H52z'),
+ signpost:P('M50 10v84M50 18h32l10 10-10 10H50M50 46H18L8 56l10 10h32M36 94h28')
+};
+const icon = n => `<svg class="ico" viewBox="0 0 100 100" aria-hidden="true">${ICONS[n] || ICONS.person}</svg>`;
+
+/* فصل مرسوم: نفس التكوين زمان ودلوقتي، والفرق في تفاصيل صغيرة */
+function classroom(now){
+  let s = `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" fill="none" stroke="#c4ad86" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">`;
+  s += `<path d="M0 0L110 36H690L800 0M110 36V250H690V36M110 250L0 450M690 250L800 450" opacity=".35"/>`;
+  s += `<rect x="215" y="62" width="370" height="136" fill="${now?'#d9d3c6':'#1f2b23'}"/><path d="M250 100h150M250 128h230M250 156h110" stroke="${now?'#5b5348':'#d9d3c6'}" opacity=".7"/>`;
+  s += `<g stroke="#f08a24" stroke-width="4"><circle cx="630" cy="128" r="15" fill="#12100e"/><path d="M630 145v58M630 160l-38-24M630 164l20 24M630 203l-14 45M630 203l16 45"/></g>`;
+  [[270,.55,6],[320,.75,5],[385,1,4]].forEach(([y,k,n]) => {
+    for(let i=0;i<n;i++){
+      const x = 400 + (i-(n-1)/2)*(k*155);
+      s += `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-30 30c0-40 60-40 60 0" fill="#12100e"/><circle cy="-18" r="17" fill="#12100e"/><path d="M-58 30h116v12H-58zM-50 42v40M50 42v40" fill="#231e17"/></g>`;
+    }
+  });
+  return s + '</svg>';
+}
+
+/* =========================================================
+   3) قوالب اللقطات
+   ========================================================= */
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich = t => esc(t).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const D = s => `style="--d:${s.toFixed(2)}s"`;
+const head = b => b.title ? `<h2 class="r">${rich(b.title)}</h2>` : '';
+const note = (b,d=1.6) => b.note ? `<p class="kicker r" ${D(d)}>${rich(b.note)}</p>` : '';
+const big = (lines,size,start=.3,gap=1.1) => `<div class="big" style="--fs:${Number(size)||92}px">${lines.map((l,i)=>`<span ${D(start+i*gap)}>${rich(l)}</span>`).join('')}</div>`;
+const tile = (it,i,step) => `<div class="tile r draw ${it[3]?'hl':''}" ${D(.5+i*step)}><div class="art">${icon(it[0])}</div>${rich(it[1])}${it[2]?`<small>${rich(it[2])}</small>`:''}</div>`;
+const spread = (b,n) => Math.max(.25, Math.min(2.4, (b.d*.6)/Math.max(n,1)));
+
+const VIEWS = {
+ say: b => `${b.kicker?`<p class="kicker r">${rich(b.kicker)}</p>`:''}${big(b.lines,b.size,.4,1.4)}`,
+ compare: b => `<h2 class="r">${esc(b.label)}</h2><div class="split">
+   <div class="half r draw"><div class="art">${icon(b.a)}</div>زمان</div>
+   <div class="half now r draw" ${D(2)}><div class="art" style="--d:2s">${icon(b.b)}</div><em>دلوقتي</em></div></div>`,
+ rooms: () => `<h2 class="r">الفصل</h2><div class="split">
+   <div class="half r"><div class="scene-art">${classroom(false)}</div>زمان</div>
+   <div class="half now r" ${D(2.5)}><div class="scene-art">${classroom(true)}</div><em>دلوقتي</em></div></div>`,
+ room: b => `<div class="behind dim">${classroom(true)}</div><div class="front">${big(b.lines,96,.8)}${note(b,3.5)}</div>`,
+ quad: b => `${head(b)}<div class="quad">${b.items.map((it,i)=>tile(it,i,1.2)).join('')}</div>`,
+ grid: b => `${head(b)}<div class="grid" style="--w:${Number(b.w)||300}px">${b.items.map((it,i)=>tile(it,i,spread(b,b.items.length))).join('')}</div>${note(b,b.d*.65)}`,
+ chips: b => `${head(b)}<div class="chips">${b.items.map((t,i)=>`<span class="chip r" ${D(1+i*spread(b,b.items.length))}>${rich(t)}</span>`).join('')}</div>${note(b,b.d*.7)}`,
+ list: b => `${head(b)}<div class="list">${b.items.map((t,i)=>`<p class="r" ${D(1+i*spread(b,b.items.length+1))}>${rich(t)}</p>`).join('')}</div>`,
+ bars: b => { const max = Math.max(...b.cols.map(c=>c[1])); return `${head(b)}<div class="bars">${b.cols.map((c,i)=>`<div class="col ${c[2]?'hl':''}"><b data-count="${Number(c[1])}" data-delay="${.6+i*.7}">0</b><i style="--h:${(c[1]/max*300).toFixed(0)}px;--d:${.6+i*.7}s"></i>${esc(c[0])}</div>`).join('')}</div>${note(b,3)}`; },
+ crowd: b => `${head(b)}<div class="crowd">${`<div class="kid t">${icon('board')}</div>`}${Array.from({length:Math.min(Number(b.n)||0,65)},(_,i)=>`<div class="kid" ${D(.8+i*.07)}>${icon('person')}</div>`).join('')}</div>${note(b,5)}`,
+ wages: b => { const max = Math.max(...b.rows.map(r=>r[2])); const step = spread(b,b.rows.length); return `${head(b)}<div class="wages">${b.rows.map((r,i)=>{const d=1+i*step; return `<div class="wage r" ${D(d)}><div class="name">${esc(r[0])}<small>${esc(r[1])}</small></div><div class="track"><i style="--w:${(r[2]/max*100).toFixed(1)}%;--d:${d+.2}s"></i></div><b><span data-count="${Number(r[2])}" data-delay="${d}">0</span> $</b><span class="hr">${r[3]?`${Number(r[3])} $ للساعة`:'سنوياً'}</span></div>`}).join('')}</div>`; },
+ fork: b => { const ys=[60,170,280,390,500]; return `${head(b)}<svg class="fork" viewBox="0 0 1600 560" direction="rtl">
+   <path d="M1590 280H880" stroke="#8f8578"/><text x="1590" y="240" text-anchor="start" class="r">${esc(b.one)}</text>
+   ${b.many.slice(0,5).map((m,i)=>`<path d="M880 280C700 280 640 ${ys[i]} 430 ${ys[i]}" stroke="${i%2?'#f4c13d':'#f08a24'}" style="--d:${3+i*.8}s"/><text x="400" y="${ys[i]+12}" text-anchor="start" class="r" style="--d:${3.8+i*.8}s">${esc(m)}</text>`).join('')}
+   <circle cx="880" cy="280" r="16" fill="#f3ede2"/></svg>`; },
+ timeline: b => { let n=0; return `${head(b)}<div class="tl">${b.tracks.map(t=>`<div><h3 class="r" ${D(.5+n*1.1)}>${esc(t.name)}</h3><div class="steps">${t.steps.map(s=>`<div class="step r ${esc(s[2]||'')}" style="--f:${Number(s[1])||1};--d:${(.8+n++*1.1).toFixed(1)}s">${rich(s[0])}</div>`).join('')}</div></div>`).join('')}</div>${note(b,b.d*.65)}`; },
+ chain: b => `${head(b)}<div class="chain">${b.items.map((it,i)=>`${i?`<div class="link" ${D(.4+i*1.4)}></div>`:''}<div class="node r draw" ${D(.8+i*1.4)}><div class="art">${icon(it[0])}</div>${esc(it[1])}</div>`).join('')}</div>`,
+ ladder: b => `${head(b)}<div class="ladder">${b.items.map((it,i)=>`<div class="rung r" style="--h:${220+i*70}px;--d:${.8+i*1.5}s"><div class="art">${icon(it[0])}</div>${esc(it[1])}</div>`).join('')}</div>${note(b,b.d*.65)}`,
+ outage: b => { const w=(cls,t,list)=>`<div class="world ${cls}"><h3>${t}</h3>${list.map(([i,l])=>`<div><div class="art">${icon(i)}</div>${l}</div>`).join('')}</div>`; return `${head(b)}<div class="outage">${w('digital','خدمات رقمية كتير بتتعطل',[['code','برمجيات'],['wifi','إنترنت'],['chip','ذكاء اصطناعي'],['bolt','كهرباء']])}${w('life r','الاحتياج لسه موجود',[['food','أكل'],['water','مياه'],['broom','نظافة'],['truck','نقل وصيانة']])}</div>`; },
+ hospital: b => `${head(b)}<div class="dots">${Array.from({length:100},(_,i)=>`<i ${D(.6+i*.035)}></i>`).join('')}</div><div class="missing r" ${D(5)}>عمال النظافة: 0 — المستشفى هتكمل؟</div>${note(b,6)}`,
+ community: b => `<div class="behind" style="animation:gone 6s 1s both"><div class="dim">${classroom(true)}</div></div><div class="front" style="display:flex;flex-direction:column;gap:50px;align-items:center">${head(b)}<div class="grid">${b.items.map((it,i)=>tile(it,i,2.2)).join('')}</div></div>`,
+ closing: b => `<svg class="door r" viewBox="0 0 200 265" fill="none" stroke="#c4ad86" stroke-width="3" style="height:300px"><path d="M40 240V20h120v220M10 240h180"/><path d="M48 240V28h104v212z" fill="#f4c13d" opacity=".9" stroke="none"/><path d="M48 28l50 18v212l-50-18z" fill="#2a2118"/><circle cx="92" cy="148" r="4"/></svg>${big(b.lines,76,1.2,1.8)}`
+};
+
+/* =========================================================
+   4) المشغّل
+   ========================================================= */
+const KEY = 'edu-motion-scenes-v1';
+const $ = s => document.querySelector(s);
+const valid = s => Array.isArray(s) && s.length && s.every(x => x && Array.isArray(x.beats) && x.beats.length && x.beats.every(b => VIEWS[b.v]));
+let scenes = structuredClone(DEFAULT_SCENES);
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (valid(saved)) scenes = saved; } catch {}
+
+const st = {s:0, b:0, t:0, playing:true, auto:false, speed:1, last:performance.now()};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (n,dec) => n.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+
+function beatDur(s,b){
+  const sc = scenes[s], total = sc.beats.reduce((a,x)=>a+(Number(x.d)||8),0);
+  return (Number(sc.beats[b].d)||8) * (sc.duration ? sc.duration/total : 1);
+}
+const flat = () => scenes.flatMap((sc,s) => sc.beats.map((_,b) => ({s,b})));
+
+function show(s,b){
+  const sceneChanged = s !== st.s || !$('.layer');
+  st.s = s; st.b = b; st.t = 0;
+  const sc = scenes[s], beat = sc.beats[b];
+  document.querySelectorAll('.layer').forEach(l => {
+    if (l.classList.contains('out')) return l.remove();
+    l.classList.remove('in'); l.classList.add('out'); setTimeout(()=>l.remove(), 1000/st.speed);
+  });
+  const el = document.createElement('section');
+  el.className = `layer in ${sceneChanged ? (sc.transition||'fade') : 'fade'}`;
+  try {
+    el.innerHTML = `<div class="cam">${VIEWS[beat.v]({...beat, d:beatDur(s,b)})}</div><div class="chapter">${String(s+1).padStart(2,'0')} · ${esc(sc.title)}</div>${beat.source?`<div class="source">${esc(beat.source)}</div>`:''}`;
+  } catch (e) { el.innerHTML = `<div class="cam"><h2>خطأ في بيانات اللقطة دي</h2></div>`; console.error(e); }
+  $('#layers').append(el);
+  const lt = $('#stage').style;
+  lt.setProperty('--glow', sc.glow || 'rgba(240,138,36,.15)');
+  lt.setProperty('--lx', (s%2 ? 25 : 75)+'%');
+  syncAnim(); ui();
+}
+function syncAnim(){
+  document.getAnimations().forEach(a => { a.playbackRate = st.speed; st.playing ? a.play() : a.pause(); });
+}
+function step(dir){
+  const f = flat(), i = f.findIndex(x => x.s===st.s && x.b===st.b), n = f[i+dir];
+  if (n) show(n.s,n.b); else if (dir>0) { st.auto = false; ui(); }
+}
+const goScene = s => show(Math.max(0,Math.min(scenes.length-1,s)),0);
+function tick(now){
+  const dt = Math.min(.1,(now-st.last)/1000); st.last = now;
+  if (st.playing) st.t += dt*st.speed;
+  document.querySelectorAll('.layer.in [data-count]').forEach(el => {
+    const to = +el.dataset.count, p = reduce ? 1 : Math.max(0,Math.min(1,(st.t - +el.dataset.delay)/1.4));
+    el.textContent = fmt(to*(1-(1-p)**3), Number.isInteger(to)?0:1);
+  });
+  const dur = beatDur(st.s,st.b);
+  if (st.auto && st.playing && st.t >= dur) step(1);
+  const f = flat(), i = f.findIndex(x => x.s===st.s && x.b===st.b);
+  $('#bar i').style.width = ((i + (st.auto?Math.min(1,st.t/beatDur(st.s,st.b)):1))/f.length*100)+'%';
+  requestAnimationFrame(tick);
+}
+function ui(){
+  const total = scenes.reduce((a,sc,s)=>a+sc.beats.reduce((x,_,b)=>x+beatDur(s,b),0),0);
+  $('#playBtn').textContent = st.playing ? '⏸' : '▶';
+  $('#modeBtn').textContent = st.auto ? 'تلقائي' : 'يدوي';
+  $('#jump').innerHTML = scenes.map((sc,i)=>`<option value="${i}" ${i===st.s?'selected':''}>${i+1}. ${esc(sc.title)}</option>`).join('');
+  const nx = scenes[st.s].beats[st.b+1] || scenes[st.s+1]?.beats[0];
+  $('#cue').textContent = `دلوقتي: ${scenes[st.s].beats[st.b].vo||''}  ←  بعدها: ${nx?.vo||'النهاية'}  ·  مدة العرض التلقائي ${Math.floor(total/60)}:${String(Math.round(total%60)).padStart(2,'0')}`;
+}
+
+const actions = {
+  next: () => step(1), prev: () => step(-1),
+  sceneNext: () => goScene(st.s+1), scenePrev: () => goScene(st.b ? st.s : st.s-1),
+  restart: () => { st.playing = true; show(0,0); },
+  play: () => { st.playing = !st.playing; syncAnim(); ui(); },
+  mode: () => { st.auto = !st.auto; st.playing = true; show(st.s,st.b); },
+  full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(()=>{}),
+  edit: () => openEditor()
+};
+let hideT;
+function reveal(){
+  $('#ctl').classList.add('show'); document.body.classList.remove('idle');
+  clearTimeout(hideT);
+  hideT = setTimeout(() => { if ($('#ctl').matches(':hover') || $('#ctl').contains(document.activeElement) && document.activeElement.tagName==='SELECT') return reveal(); $('#ctl').classList.remove('show'); document.body.classList.add('idle'); }, 2500);
+}
+addEventListener('mousemove', reveal);
+$('#ctl').addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (a) { actions[a.dataset.a](); a.blur(); reveal(); } });
+$('#speed').onchange = e => { st.speed = +e.target.value; syncAnim(); e.target.blur(); };
+$('#jump').onchange = e => { goScene(+e.target.value); e.target.blur(); };
+$('#bar').onclick = e => { const r = e.currentTarget.getBoundingClientRect(), f = flat(); const x = f[Math.min(f.length-1,Math.floor((r.right-e.clientX)/r.width*f.length))]; if (x) show(x.s,x.b); };
+/* الموبايل: لمسة يمين الشاشة = رجوع، غير كده = التالي، ولمسة تحت = التحكم */
+$('#viewport').addEventListener('pointerup', e => {
+  if (e.pointerType === 'mouse') return;
+  if (e.clientY > innerHeight*.8) return reveal();
+  step(e.clientX > innerWidth*.7 ? -1 : 1);
+});
+addEventListener('keydown', e => {
+  if (!$('#editor').hidden) { if (e.key==='Escape') $('#editor').hidden = true; return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const map = {
+    ArrowLeft: () => e.shiftKey ? actions.sceneNext() : actions.next(),
+    ArrowRight: () => e.shiftKey ? actions.scenePrev() : actions.prev(),
+    ArrowDown: actions.next, ArrowUp: actions.prev, PageDown: actions.next, PageUp: actions.prev,
+    Space: () => st.auto ? actions.play() : actions.next(),
+    Home: () => show(0,0), End: () => { const f = flat().at(-1); show(f.s,f.b); },
+    KeyF: actions.full, KeyA: actions.mode, KeyP: actions.play, KeyR: actions.restart, KeyE: actions.edit, KeyC: reveal
+  };
+  const fn = map[e.code] || map[e.key];
+  if (fn) { e.preventDefault(); document.activeElement?.blur(); fn(); }
+});
+const fit = () => $('#stage').style.setProperty('--s', Math.min(innerWidth/1920, innerHeight/1080));
+addEventListener('resize', fit);
+
+/* =========================================================
+   5) محرر المشاهد
+   ========================================================= */
+let edIdx = 0;
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(scenes)); return true; } catch { return false; } }
+function openEditor(i = st.s){
+  edIdx = i; st.auto = false;
+  $('#editor').hidden = false; $('#edMsg').textContent = '';
+  $('#edText').value = JSON.stringify(scenes[i], null, 2);
+  $('#edList').innerHTML = scenes.map((sc,n)=>`<li class="${n===i?'on':''}"><button data-pick="${n}">${n+1}. ${esc(sc.title)}</button><button data-move="${n},-1" aria-label="لفوق">↑</button><button data-move="${n},1" aria-label="لتحت">↓</button></li>`).join('');
+}
+$('#edList').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pick) { openEditor(+b.dataset.pick); goScene(+b.dataset.pick); return; }
+  const [n,d] = b.dataset.move.split(',').map(Number), m = n+d;
+  if (m<0 || m>=scenes.length) return;
+  [scenes[n],scenes[m]] = [scenes[m],scenes[n]]; save(); goScene(m); openEditor(m);
+};
+$('#edApply').onclick = () => {
+  try {
+    const sc = JSON.parse($('#edText').value);
+    if (!valid([sc])) throw new Error('لازم beats وكل لقطة ليها v صحيح');
+    const next = scenes.slice(); next[edIdx] = sc; scenes = next;
+    const ok = save(); goScene(edIdx); openEditor(edIdx);
+    $('#edMsg').textContent = ok ? 'اتحفظ في المتصفح ده.' : 'اتطبق، بس المتصفح مانع الحفظ. صدّر JSON.';
+  } catch (err) { $('#edMsg').textContent = 'مش متطبق: ' + err.message; }
+};
+$('#edExport').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(scenes,null,2)],{type:'application/json'}));
+  a.download = 'scenes.json'; a.click(); URL.revokeObjectURL(a.href);
+};
+$('#edReset').onclick = () => { try { localStorage.removeItem(KEY); } catch {} scenes = structuredClone(DEFAULT_SCENES); goScene(0); openEditor(0); };
+$('#edClose').onclick = () => $('#editor').hidden = true;
+
+fit(); show(0,0); requestAnimationFrame(tick);
+</script>
+</body>
+</html>
